@@ -18,7 +18,6 @@ package com.android.launcher3.statemanager;
 
 import static android.animation.ValueAnimator.areAnimatorsEnabled;
 
-import static com.android.launcher3.Utilities.getTrimmedStackTrace;
 import static com.android.launcher3.anim.AnimatorPlaybackController.callListenerCommandRecursively;
 import static com.android.launcher3.states.StateAnimationConfig.HANDLE_STATE_APPLY;
 import static com.android.launcher3.states.StateAnimationConfig.SKIP_ALL_ANIMATIONS;
@@ -258,7 +257,7 @@ public class StateManager<S extends BaseState<S>, T extends StatefulContainer<S>
     private void goToState(
             S state, boolean animated, long delay, AnimatorListener listener) {
         StateManagerProtoLogProxy.logGoToState(
-                mState, state, getTrimmedStackTrace("StateManager.goToState"));
+                mState, state);
 
         animated &= areAnimatorsEnabled();
         if (getState() == state) {
@@ -346,7 +345,7 @@ public class StateManager<S extends BaseState<S>, T extends StatefulContainer<S>
     public AnimatorSet createAtomicAnimation(
             S fromState, S toState, StateAnimationConfig config) {
         StateManagerProtoLogProxy.logCreateAtomicAnimation(
-                mState, toState, getTrimmedStackTrace("StateManager.createAtomicAnimation"));
+                mState, toState);
 
         PendingAnimation builder = new PendingAnimation(config.duration);
         prepareForAtomicAnimation(fromState, toState, config);
@@ -485,8 +484,7 @@ public class StateManager<S extends BaseState<S>, T extends StatefulContainer<S>
      */
     public void cancelAnimation() {
         StateManagerProtoLogProxy.logCancelAnimation(
-                mConfig.currentAnimation != null,
-                getTrimmedStackTrace("StateManager.cancelAnimation"));
+                mConfig.currentAnimation != null);
         mConfig.reset();
         // It could happen that a new animation is set as a result of an endListener on the
         // existing animation.

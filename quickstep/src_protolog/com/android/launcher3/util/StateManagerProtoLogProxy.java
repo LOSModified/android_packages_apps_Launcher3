@@ -47,26 +47,25 @@ public class StateManagerProtoLogProxy {
         }
     }
 
-    public static void logGoToState(@NonNull Object fromState, @NonNull Object toState,
-            @NonNull String trace) {
+    public static void logGoToState(@NonNull Object fromState, @NonNull Object toState) {
         if (willProtoLog()) {
             ProtoLog.d(PROTO_LOG_GROUP,
-                    "StateManager.goToState: fromState: %s, toState: %s, partial trace:\n%s",
-                    fromState, toState, trace);
+                    "StateManager.goToState: fromState: %s, toState: %s",
+                    fromState, toState);
         }
         logToLogcatIfNeeded(
-                "StateManager.goToState: fromState: %s, toState: %s, partial trace:\n%s",
-                fromState, toState, trace);
+                "StateManager.goToState: fromState: %s, toState: %s",
+                fromState, toState);
     }
 
-    public static void logCreateAtomicAnimation(@NonNull Object fromState, @NonNull Object toState,
-            @NonNull String trace) {
+    public static void logCreateAtomicAnimation(@NonNull Object fromState,
+            @NonNull Object toState) {
         if (willProtoLog()) {
             ProtoLog.d(PROTO_LOG_GROUP, "StateManager.createAtomicAnimation: "
-                    + "fromState: %s, toState: %s, partial trace:\n%s", fromState, toState, trace);
+                    + "fromState: %s, toState: %s", fromState, toState);
         }
         logToLogcatIfNeeded("StateManager.createAtomicAnimation: "
-                + "fromState: %s, toState: %s, partial trace:\n%s", fromState, toState, trace);
+                + "fromState: %s, toState: %s", fromState, toState);
     }
 
     public static void logOnStateTransitionStart(@NonNull Object state) {
@@ -90,14 +89,14 @@ public class StateManagerProtoLogProxy {
         logToLogcatIfNeeded("StateManager.onRepeatStateSetAborted: state: %s", state);
     }
 
-    public static void logCancelAnimation(boolean animationOngoing, @NonNull String trace) {
+    public static void logCancelAnimation(boolean animationOngoing) {
         if (willProtoLog()) {
             ProtoLog.d(PROTO_LOG_GROUP,
-                    "StateManager.cancelAnimation: animation ongoing: %b, partial trace:\n%s",
-                    animationOngoing, trace);
+                    "StateManager.cancelAnimation: animation ongoing: %b",
+                    animationOngoing);
         }
         logToLogcatIfNeeded(
-                "StateManager.cancelAnimation: animation ongoing: %b, partial trace:\n%s",
-                animationOngoing, trace);
+                "StateManager.cancelAnimation: animation ongoing: %b",
+                animationOngoing);
     }
 }

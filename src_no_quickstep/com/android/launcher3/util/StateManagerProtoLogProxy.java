@@ -25,9 +25,9 @@ public class StateManagerProtoLogProxy {
         return false;
     }
 
-    public static void logGoToState(Object fromState, Object toState, String trace) { }
+    public static void logGoToState(Object fromState, Object toState) { }
 
-    public static void logCreateAtomicAnimation(Object fromState, Object toState, String trace) { }
+    public static void logCreateAtomicAnimation(Object fromState, Object toState) { }
 
     public static void logOnStateTransitionStart(Object state) { }
 
@@ -35,5 +35,5 @@ public class StateManagerProtoLogProxy {
 
     public static void logOnRepeatStateSetAborted(Object state) { }
 
-    public static void logCancelAnimation(boolean animationOngoing, String trace) { }
+    public static void logCancelAnimation(boolean animationOngoing) { }
 }
